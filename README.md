@@ -36,7 +36,18 @@ The software that runs it is mine, and the four bench apps are open source under
 
 **[OpenBoardView](https://mrcupp.com/page/openboardview/)** — not mine, but I keep patching it. Cross-probing — click a part on the board, the schematic PDF jumps to it — never worked on macOS; a PDF bridge fixes that. Since then: opening KiCad and legacy `.bv` boards directly, and four parser fixes for GenCAD, ASC, XZZ, and CAD files. All [sent upstream](https://github.com/OpenBoardView/OpenBoardView/pulls?q=is%3Apr+author%3AIamMrCupp).
 
-The bench is going on camera — follow on [Twitch](https://www.twitch.tv/iammrcupp) or [YouTube](https://www.youtube.com/@IamMrCupp) to catch the first stream.
+**[bench-stream](https://github.com/IamMrCupp/bench-stream)** — the small stuff that keeps the bench's stream running. Go-live helpers, a scene switcher that follows the scope arm and the app in focus, mic recovery for when the wireless receiver drops off USB, a Mevo SRT relay that strips the audio track the camera won't stop sending, and udev rules that put the cameras back the way they were after a replug. It all used to live only on the bench; now the bench installs it from here. AGPL-3.0.
+
+The bench streams live on [Twitch](https://www.twitch.tv/iammrcupp) and [YouTube](https://www.youtube.com/@IamMrCupp), on Castwright — see below.
+
+### 📡 streaming
+
+**[Castwright](https://github.com/castwright)** — live streaming and production built around one rule: the stream stays up. It started as "OBS crashed mid-set again" and turned into an actual project. Every source — cameras, SRT and RTSP feeds, browser overlays, plugins — runs as its own supervised process, so when one dies it shows as offline instead of taking the program down. Encode once, fan out to Twitch, YouTube and a recording, each with its own buffer and reconnects. A headless Rust engine on GStreamer and wgpu, sized for a 4 GB integrated GPU; obs-websocket compatible so Stream Deck setups keep working, and it imports OBS scene collections. Head to head with OBS on the same bench, it matched OBS on CPU and used about 90 MiB less VRAM. Pre-1.0, and it runs the bench stream today.
+
+- **[castwright](https://github.com/castwright/castwright)** — the engine, plus a Stream Deck plugin and a small webhook relay for Ko-fi, Buy Me a Coffee and Patreon alerts. AGPL-3.0; the plugin API is MIT/Apache-2.0, so plugins can be under any licence.
+- **[booth](https://github.com/castwright/booth)** — the desktop app you run the show from. Qt (PySide6), and it talks to the engine over the same API as everything else, so nothing is booth-only. AGPL-3.0.
+- **[duplexchat](https://github.com/castwright/duplexchat)** — stream chat that goes both ways: Twitch and YouTube in one feed, on an overlay and a dock you can reply from, plus one form that sets the title and category on both. A Go port of my [multichat](https://github.com/IamMrCupp/megarohas_multichat) fork of [megarohas's overlay](https://github.com/megarohas/megarohas_multichat), as one small executable with nothing to install. Runs with OBS or as a Castwright plugin. MIT.
+- **[announcer](https://github.com/castwright/announcer)** — one "I'm live" post to Discord, Bluesky, Threads, Facebook, Instagram, Twitch and YouTube chat at once, with a preview per platform and a retry for any post that didn't land. Go, MIT.
 
 ### 🖨️ printing & making
 
@@ -59,8 +70,6 @@ The bench is going on camera — follow on [Twitch](https://www.twitch.tv/iammrc
 ### 💬 chat & bots
 
 **[annoybots](https://github.com/IamMrCupp/annoybots)** — the eggdrop and BMotion era, rebuilt as one Go binary. IRC, Twitch, and Discord all at once, a shared Redis bus so the bots behave like an actual botnet, a Markov brain that still babbles, a cross-platform partyline, and eggdrop-style channel keeping. Distroless image, GitOps-deployed to Kubernetes, because of course it is.
-
-**[multichat](https://github.com/IamMrCupp/megarohas_multichat)** — not mine, but I forked it. [megarohas's original](https://github.com/megarohas/megarohas_multichat) already merges Twitch and YouTube chat into one OBS overlay with no API keys and no sign-in. The bench streams to both, so my fork adds the answering half: a reply dock with one box that sends to Twitch, YouTube, or both, plus a viewer-count bar.
 
 **[pwnagotchi-plugins](https://github.com/IamMrCupp/pwnagotchi-plugins)** — two small plugins for the little Wi-Fi-handshake Tamagotchi: an age readout the current image lost, and a pcap cleaner.
 
@@ -93,4 +102,4 @@ Tech I live in: `Terraform` `AWS` `GCP` `Azure` `Kubernetes` `Linux` `Python` `G
 
 [mrcupp.com](https://mrcupp.com) · [yolorepair.com](https://yolorepair.com) · [resume](https://mrcupp.com/page/resume/) · [linkedin.com/in/mrcupp](https://linkedin.com/in/mrcupp) · [twitch.tv/iammrcupp](https://www.twitch.tv/iammrcupp) · [youtube.com/@IamMrCupp](https://www.youtube.com/@IamMrCupp) · [linktr.ee/IamMrCupp](https://linktr.ee/IamMrCupp)
 
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/IamMrCupp) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/IamMrCupp)
+[![Patreon](https://img.shields.io/badge/Patreon-F96854?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/cw/IamMrCupp) [![Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/IamMrCupp) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/IamMrCupp)
